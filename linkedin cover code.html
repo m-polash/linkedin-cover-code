@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Full-Stack Developer Banner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+        }
+
+        /* LinkedIn Banner Container - Actual Recommended Size */
+        .banner {
+            width: 1584px;
+            height: 396px;
+            background: linear-gradient(135deg, #0a192f 0%, #172a45 50%, #1e3a5f 100%);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            color: white;
+            overflow: hidden;
+            border-radius: 8px 8px 0 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            padding: 0 100px;
+        }
+
+        /* Static Background Pattern */
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(100, 255, 218, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* Developer Sections */
+        .dev-section {
+            text-align: center;
+            z-index: 2;
+        }
+
+        .dev-section h2 {
+            font-size: 42px;
+            letter-spacing: 4px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #64ffda, #00d9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        .dev-section p {
+            font-size: 20px;
+            margin-top: 0;
+            color: #8892b0;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            margin: 18px auto 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 48px;
+            border: 4px solid #64ffda;
+            box-shadow: 0 5px 20px rgba(100, 255, 218, 0.3);
+        }
+
+        /* Center Tech Stack Circle */
+        .center-circle {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            background: linear-gradient(135deg, #0077b5 0%, #005a87 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 6px solid #64ffda;
+            box-shadow: 0 0 40px rgba(100, 255, 218, 0.5),
+                        inset 0 0 30px rgba(0, 0, 0, 0.2);
+            z-index: 2;
+        }
+
+        .center-circle::before {
+            content: '💻';
+            font-size: 120px;
+            filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.4));
+        }
+
+        /* Tech Icons Container */
+        .tech-icons {
+            position: absolute;
+            width: 540px;
+            height: 540px;
+        }
+
+        .icon {
+            position: absolute;
+            width: 75px;
+            height: 75px;
+            background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            color: #0a192f;
+            font-weight: 700;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            border: 3px solid #64ffda;
+        }
+
+        /* Icon Positioning */
+        .i1 { top: 8%; left: 50%; transform: translateX(-50%); }
+        .i2 { top: 22%; right: 12%; }
+        .i3 { top: 50%; right: 3%; transform: translateY(-50%); }
+        .i4 { bottom: 22%; right: 12%; }
+        .i5 { bottom: 8%; left: 50%; transform: translateX(-50%); }
+        .i6 { bottom: 22%; left: 12%; }
+        .i7 { top: 50%; left: 3%; transform: translateY(-50%); }
+        .i8 { top: 22%; left: 12%; }
+
+        /* Footer Title */
+        .footer-text {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 58px;
+            font-weight: 800;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #64ffda, #00d9ff, #64ffda);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(100, 255, 218, 0.4);
+            z-index: 2;
+        }
+
+        /* Decorative Lines */
+        .deco-line {
+            position: absolute;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #64ffda, transparent);
+            opacity: 0.4;
+        }
+
+        .line-top {
+            top: 25%;
+            left: 0;
+            width: 100%;
+        }
+
+        .line-bottom {
+            bottom: 25%;
+            left: 0;
+            width: 100%;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1600px) {
+            .banner {
+                width: 100%;
+                max-width: 1584px;
+                height: auto;
+                aspect-ratio: 1584 / 396;
+                padding: 0 80px;
+            }
+
+            .dev-section h2 { font-size: 36px; }
+            .dev-section p { font-size: 18px; }
+            .avatar { width: 85px; height: 85px; font-size: 42px; }
+            .footer-text { font-size: 48px; }
+            .center-circle { width: 240px; height: 240px; }
+            .center-circle::before { font-size: 100px; }
+            .tech-icons { width: 460px; height: 460px; }
+            .icon { width: 65px; height: 65px; font-size: 16px; }
+        }
+
+        @media (max-width: 1200px) {
+            .banner {
+                padding: 0 60px;
+            }
+
+            .dev-section h2 { font-size: 30px; }
+            .dev-section p { font-size: 16px; }
+            .avatar { width: 70px; height: 70px; font-size: 36px; }
+            .footer-text { font-size: 40px; letter-spacing: 6px; }
+            .center-circle { width: 200px; height: 200px; }
+            .center-circle::before { font-size: 80px; }
+            .tech-icons { width: 380px; height: 380px; }
+            .icon { width: 55px; height: 55px; font-size: 14px; }
+        }
+
+        @media (max-width: 768px) {
+            .banner { 
+                padding: 0 30px;
+            }
+            
+            .dev-section h2 { font-size: 22px; letter-spacing: 3px; }
+            .dev-section p { font-size: 13px; }
+            .avatar { width: 55px; height: 55px; font-size: 28px; }
+            .footer-text { font-size: 28px; letter-spacing: 4px; bottom: 20px; }
+            .center-circle { width: 150px; height: 150px; }
+            .center-circle::before { font-size: 60px; }
+            .tech-icons { width: 300px; height: 300px; }
+            .icon { width: 42px; height: 42px; font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="banner">
+        <!-- Decorative Lines -->
+        <div class="deco-line line-top"></div>
+        <div class="deco-line line-bottom"></div>
+
+        <!-- Front-End Section -->
+        <div class="dev-section">
+            <h2>FRONT-END</h2>
+            <p>Developer</p>
+            <div class="avatar">👩‍💻</div>
+        </div>
+
+        <!-- Center Tech Stack -->
+        <div class="center-circle">
+            <div class="tech-icons">
+                <div class="icon i1">JS</div>
+                <div class="icon i2">TS</div>
+                <div class="icon i3">HTML</div>
+                <div class="icon i4">CSS</div>
+                <div class="icon i5">REACT</div>
+                <div class="icon i6">PHP</div>
+                <div class="icon i7">PY</div>
+                <div class="icon i8">SQL</div>
+            </div>
+        </div>
+
+        <!-- Back-End Section -->
+        <div class="dev-section">
+            <h2>BACK-END</h2>
+            <p>Developer</p>
+            <div class="avatar">👨‍💻</div>
+        </div>
+
+        <!-- Footer Title -->
+        <!-- <div class="footer-text">Full-Stack Developer</div> -->
+    </div>
+
+</body>
+</html>
